@@ -194,7 +194,7 @@ document.addEventListener("click", (e) => {
 // It follows the header, not the hero's buttons.
 (() => {
   const heroActions = document.querySelector(".hero__actions");
-  const join = heroActions?.querySelector('a.button[href*="apps.apple.com"]');
+  const join = heroActions?.querySelector("a.button--store");
   if (!heroActions || !join || !("IntersectionObserver" in window)) return;
   const sections = [...document.querySelectorAll("main section[id]")].filter((s) => T["s_" + s.id]);
   const bar = document.createElement("div");
