@@ -4,16 +4,15 @@
   var ua = navigator.userAgent
   var platform = /Android/i.test(ua) ? 'android'
     : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'other'
-  var TARGET = platform === 'android' ? ANDROID : IPHONE
-  if (platform === 'android') {
+  // A phone goes to its store. A computer (or anything else) stays on the page's two buttons.
+  var TARGET = platform === 'android' ? ANDROID : platform === 'ios' ? IPHONE : null
+  if (TARGET) {
     document.addEventListener('DOMContentLoaded', function () {
-      document.getElementById('going').textContent = 'Otwieram 49 w Google Play.'
-      var button = document.getElementById('go')
-      button.href = ANDROID
+      document.getElementById('going').textContent = platform === 'android' ? 'Otwieram 49 w Google Play.' : 'Otwieram 49 w App Store.'
     })
   }
   var gone = false
-  function go() { if (!gone) { gone = true; location.replace(TARGET) } }
+  function go() { if (!gone && TARGET) { gone = true; location.replace(TARGET) } }
   setTimeout(go, 800)
   // Our own scan counter (stats/poster-counter in the source repo): one count for today and this kind of phone,
   // nothing else. Only from the real site, so previews don't count.

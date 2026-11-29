@@ -10,31 +10,34 @@
   <!-- The QR code on the printed posters (marketing/posters in the source repo) opens this page. It sends
        TelemetryDeck one anonymous Poster.opened event (a random number made for this visit only, no cookie,
        with the kind of phone: ios, android or other), then forwards: an Android phone to 49 on Google Play (since the Android release on 2026-11-29; before that the
-       Android test's steps on the Polish home page), anything else to the App Store (since the launch on 2026-11-11; before that the
-       posters' own TestFlight link, the Poster group). One code serves both phones.
+       Android test's steps on the Polish home page), an iPhone or iPad to the App Store (since the launch on 2026-11-11; before that the
+       posters' own TestFlight link, the Poster group). One code serves both phones. A computer, or any browser without JS,
+       stays here and gets both buttons (no meta refresh since 2026-11-29: it carried Android phones without JS to the App Store).
        stats/collect.py counts the events as poster scans, apart from players. poster.js also adds one to our own
        scan counter for the day and kind of phone (stats/poster-counter in the source repo, from 2026-11-14).
        The App Store link carries App Analytics' campaign tags (pt=129629049, the provider id; ct=poster, since
        2026-11-12), so poster downloads show under Analytics, Acquisition, Campaigns. The Google Play link carries
        referrer=utm_source=poster&utm_medium=qr, so Play Console's acquisition reports show the poster installs too.
-       Keep the copies alike (here, the button and poster.js). -->
-  <meta http-equiv="refresh" content="3; url=https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&amp;ct=poster&amp;mt=8">
-<script src="site/poster.js?v=4445d934"></script>
+       Keep the copies alike (here, the buttons and poster.js). -->
+<script src="site/poster.js?v=dfbbc9b0"></script>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/tab-49b-64.png">
   <link rel="apple-touch-icon" href="assets/home-icon-180.png">
   <style>
     html, body { margin: 0; background: #12110f; color: #ecebe6; }
     body { font: 18px/1.5 "Helvetica Neue", Arial, sans-serif; display: grid; place-items: center; min-height: 100svh; padding: 0 16px; box-sizing: border-box; text-align: center; }
     a { color: #cfa665; }
-    .button { display: inline-block; margin-top: 16px; padding: 12px 22px; background: #cfa665; color: #12110f; text-decoration: none; font-weight: 600; }
+    .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+    .button { display: inline-block; padding: 12px 22px; background: #cfa665; color: #12110f; text-decoration: none; font-weight: 600; }
     small { display: block; margin-top: 24px; color: #bdb5a7; }
   </style>
 </head>
 <body>
   <main>
-    <p id="going">Otwieram 49 w App Store.</p>
-    <a class="button" id="go" href="https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&amp;ct=poster&amp;mt=8">Pobierz 49</a>
-    <small>Masz Androida? <a href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine&amp;referrer=utm_source%3Dposter%26utm_medium%3Dqr">Pobierz 49 z Google Play</a></small>
+    <p id="going">49 jest za darmo na iPhone'a i Androida. Wybierz swój sklep.</p>
+    <div class="stores">
+      <a class="button" id="ios" href="https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&amp;ct=poster&amp;mt=8">iPhone: App Store</a>
+      <a class="button" id="android" href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine&amp;referrer=utm_source%3Dposter%26utm_medium%3Dqr">Android: Google Play</a>
+    </div>
     <small>Więcej o grze: <a href="pl/">49game.github.io/pl</a></small>
   </main>
 </body>
