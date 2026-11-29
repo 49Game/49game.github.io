@@ -244,6 +244,13 @@ html:not(.on-android) .link--iphone { display: none; }
 .topbar__list a:hover { color: var(--ink); }
 .topbar__list a[aria-current] { color: var(--gold); }
 .topbar__home { margin-right: 0.25rem; }
+/* Up to 900px the bar's two menus hang from its right edge, kept within the screen, like the header's. */
+@media (max-width: 900px) {
+  .topbar__menu, .topbar .lang { position: static; }
+  .topbar__list, .topbar .lang__menu { top: 100%; right: var(--margin); min-width: min(13rem, 100vw - 2 * var(--margin)); max-width: calc(100vw - 2 * var(--margin)); }
+  .topbar__list, .topbar .lang__menu { grid-template-columns: minmax(0, 1fr); }
+  .topbar .lang__menu a, .topbar__list a { white-space: normal; overflow-wrap: break-word; padding-inline: min(1.25rem, 20px); }
+}
 /* Phones: one row. The section button is the way around, so the wordmark steps aside for its name. */
 @media (max-width: 480px) {
   .topbar { gap: 0.6rem; }
@@ -529,13 +536,19 @@ html:not(.on-android) .link--iphone { display: none; }
 /* Phone and tablet portrait: the stage becomes the first picture, then releases. */
 @media (max-width: 900px) {
   :root { --stage: 100vw; }
-  .nav { position: static; padding: 0.75rem var(--margin); gap: 1rem; }
+  /* The header wraps when its words outgrow the row (a long language, bigger text), the Get button going to a row of
+     its own on the right, and its two menus open from the header's right edge, kept within the screen: they hang from
+     the header, not from their buttons, whose place changes with the words beside them. */
+  .nav { position: relative; flex-wrap: wrap; justify-content: flex-end; padding: 0.75rem var(--margin); gap: 0.25rem 1rem; }
+  .nav .lang { position: static; }
+  .nav .lang__menu, .nav__sheet { top: calc(100% - 0.5rem); right: var(--margin); min-width: min(12rem, 100% - 2 * var(--margin)); max-width: calc(100% - 2 * var(--margin)); }
+  .nav .button { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; padding-block: 0.4rem; }
   .nav__home { display: block; font-size: var(--step-lead); text-decoration: none; margin-right: auto; }
   .nav__links { display: none; }
-  .nav__menu { display: block; position: relative; }
+  .nav__menu { display: block; position: static; }
   .nav__menu summary { list-style: none; cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; padding: 0 0.25rem; }
   .nav__menu summary::-webkit-details-marker { display: none; }
-  .nav__sheet { position: absolute; right: -6rem; top: 3rem; z-index: 6; width: min(16rem, 80vw); display: grid; padding: 0.75rem 1.25rem; background: var(--surface); }
+  .nav__sheet { position: absolute; z-index: 6; width: 16rem; display: grid; padding: 0.75rem 1.25rem; background: var(--surface); }
   .chapter { display: block; }
   .stage { position: relative; height: auto; padding: 0 var(--margin); }
   .stage__layer { display: none; }
@@ -570,15 +583,39 @@ html:not(.on-android) .link--iphone { display: none; }
   .price__amount { font-size: 30vw; }
   .price__amount--words { font-size: var(--step-head); }
   .price__foot .button { width: 100%; }
-  .join { grid-template-columns: 1fr; row-gap: 3rem; }
-  .join__qr { grid-template-columns: 7rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 1.25rem 1rem 1rem; }
-  .join__qr svg { width: 7rem; }
+  .join { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; }
+  /* A long store button (Descárgalo en Google Play) breaks onto two lines instead of widening the section. */
+  .join__now { grid-template-columns: minmax(0, 1fr); }
+  .join .head { overflow-wrap: break-word; }
+  .join .button { max-width: 100%; white-space: normal; overflow-wrap: break-word; text-align: center; line-height: 1.15; padding-block: 0.6rem; padding-inline: min(1.4rem, 22px); }
+  /* Bigger text keeps the card's room for its words: its padding stays a phone's. */
+  .wait__card { grid-template-columns: minmax(0, 1fr); padding: min(1.25rem, 20px); }
+  /* The code beside its words, the words beneath it when bigger text leaves no room beside it. */
+  .join__qr { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 1.25rem 1rem 1rem; }
+  .join__qr svg { flex: none; width: min(7rem, 100%); }
+  .join__qr figcaption { flex: 1 1 6rem; min-width: 0; }
   .faq { gap: 1.5rem; }
   .faq__list { gap: 2rem; }
   .faq__cols { grid-template-columns: 1fr; }
   .foot { margin-top: 20svh; grid-template-columns: 1fr; gap: 0.5rem; }
   .foot__links { justify-content: flex-start; }
   .foot__legal { justify-self: start; }
+}
+
+/* Text set large on a phone (a media query's em is the browser's text size: 15em is 240 px at normal size, 480 px
+   doubled): the Android button keeps its words and drops the robot beside them. */
+@media (max-width: 15em) {
+  .wait__play .android-glyph { display: none; }
+  /* Play it now's heading a little smaller, so its longest word (maintenant) fits a small phone whole. */
+  .join .head { font-size: 1.4rem; }
+}
+/* From a quarter larger text up, the phone's top bar wraps too, the Get button under the menus, instead of one row
+   running past the edge. */
+@media (max-width: 18em) {
+  .topbar { align-items: flex-start; }
+  .topbar__home { flex: none; padding-top: 0.4rem; }
+  .topbar__actions { flex-wrap: wrap; }
+  .topbar .button { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; }
 }
 
 /* The pop-up after a finished board: a gold sheet over a dark backdrop. */
