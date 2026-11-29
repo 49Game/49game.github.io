@@ -298,7 +298,7 @@ html:not(.on-android) .link--iphone { display: none; }
 /* Ranks table. */
 .ranks { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--step-body); }
 .ranks th, .ranks td { text-align: left; font-weight: 400; padding: 0.7rem 0.75rem 0.7rem 0; vertical-align: middle; }
-.ranks thead th { font-size: var(--step-small); color: var(--muted); padding-bottom: 0.9rem; }
+.ranks thead th { font-size: var(--step-small); color: var(--muted); padding-bottom: 0.9rem; background: var(--bg); }
 .ranks tbody tr { transition: background-color 300ms ease; }
 .ranks tbody tr:nth-child(odd) { background: var(--surface); }
 .ranks tbody th { padding-left: 0.75rem; }
