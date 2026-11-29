@@ -1,15 +1,14 @@
 (function () {
   var IPHONE = 'https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&ct=poster&mt=8'
-  var ANDROID = 'pl/?from=poster#android'
+  var ANDROID = 'https://play.google.com/store/apps/details?id=com.arturperec.fortynine&referrer=utm_source%3Dposter%26utm_medium%3Dqr'
   var ua = navigator.userAgent
   var platform = /Android/i.test(ua) ? 'android'
     : (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) ? 'ios' : 'other'
   var TARGET = platform === 'android' ? ANDROID : IPHONE
   if (platform === 'android') {
     document.addEventListener('DOMContentLoaded', function () {
-      document.getElementById('going').textContent = 'Otwieram testy na Androida.'
+      document.getElementById('going').textContent = 'Otwieram 49 w Google Play.'
       var button = document.getElementById('go')
-      button.textContent = 'Pokaż, jak dołączyć'
       button.href = ANDROID
     })
   }

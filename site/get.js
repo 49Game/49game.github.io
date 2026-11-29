@@ -1,5 +1,6 @@
 (function () {
   var IPHONE = 'https://apps.apple.com/app/id6823997426'
+  var ANDROID = 'https://play.google.com/store/apps/details?id=com.arturperec.fortynine'
   var pages = ['pl', 'de', 'fr', 'es', 'pt-br', 'it', 'ja', 'ko']
   var wanted = (navigator.languages || [navigator.language || 'en']).map(function (l) { return l.toLowerCase() })
   var home = ''
@@ -12,5 +13,5 @@
   var ua = navigator.userAgent
   var android = /Android/i.test(ua)
   var iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  location.replace(iphone ? IPHONE : android ? (home || './') + '#android' : (home || './'))
+  location.replace(iphone ? IPHONE : android ? ANDROID : (home || './'))
 })()

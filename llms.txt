@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Platforms: iPhone with iOS 17 or later, free on the App Store: https://apps.apple.com/app/id6823997426. Android 9 or later, in testing on Google Play that anyone can join: https://49game.github.io/#android
+- Platforms: iPhone with iOS 17 or later, free on the App Store: https://apps.apple.com/app/id6823997426. Android 9 or later, free on Google Play: https://play.google.com/store/apps/details?id=com.arturperec.fortynine
 - Game types: Classic (one board, best time), Endless (boards keep coming, scored by pace), Beat the Clock (every find adds time, every miss costs time).
 - Orders: count up from 1 to 49, down from 49 to 1, or in random order, in every game type.
 - Styles: Normal (a plain time trial), Competitive (points, combos and a multiplier up to ×3), Relax (effects and sounds, without points, records or ranks, and 3 free hints a game).

@@ -13,51 +13,16 @@ const shuffle = (list) => {
 const T = (() => { try { return JSON.parse(document.getElementById("strings").textContent); } catch (e) { return {}; } })();
 const say = (key, values = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-// The phone decides the way in: on Android, every "Get 49" opens the Android test's steps (the window below)
-// instead of the App Store, and the hero's Android link steps aside for an "On iPhone?" link that keeps
-// the App Store (data-keep). iPhones see the Android link, computers a Join on Android button beside Get it on iPhone.
+// The phone decides the way in: on Android, every "Get 49" opens 49 on Google Play instead of the App Store,
+// and the hero's Android link steps aside for an "On iPhone?" link that keeps the App Store (data-keep).
+// iPhones see the Android link, computers a Get it on Android button beside Get it on iPhone.
 // The quiet TestFlight line (early features) keeps its link everywhere.
 // (jsflag.js, in the head, has already marked the device on <html>: on-android, on-ios or on-desktop, so the right
 // buttons are there on the first paint.)
 (() => {
   if (!document.documentElement.classList.contains("on-android")) return;
-  document.querySelectorAll('a[href^="https://apps.apple.com/"]:not([data-keep])').forEach((a) => a.setAttribute("href", "#android"));
-})();
-
-// Android phones that came from the poster's QR code (/poster forwards them here with ?from=poster): each tap on
-// a step of the Android test (the testers group, Become a tester, Install) sends TelemetryDeck one anonymous
-// Poster.androidStep, with a random number made for this visit only and no cookie. Nothing for anyone else.
-(() => {
-  if (new URLSearchParams(location.search).get("from") !== "poster") return;
-  const steps = [
-    ["https://groups.google.com/g/49-android-testers", "group"],
-    ["https://play.google.com/apps/testing/", "tester"],
-    ["https://play.google.com/store/apps/details", "install"],
-  ];
-  let visit, user;
-  try {
-    visit = crypto.randomUUID();
-    // Hashed now, not on the tap: the link leaves the page at once, so the tap has to send without waiting.
-    crypto.subtle.digest("SHA-256", new TextEncoder().encode(visit)).then((hash) => {
-      user = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
-    }).catch(() => {});
-  } catch (e) { return; }
-  const sent = new Set();
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a[href]");
-    const step = a && (steps.find(([prefix]) => a.href.startsWith(prefix)) || [])[1];
-    if (!step || !user || sent.has(step)) return;
-    sent.add(step);
-    const signal = { appID: "361CD1BB-D313-4E3A-9185-B3752B50B3E1", clientUser: user, sessionID: visit,
-                     type: "Poster.androidStep", payload: { step } };
-    if (location.hostname !== "49game.github.io") signal.isTestMode = true;
-    try {
-      fetch("https://nom.telemetrydeck.com/v2/", {
-        method: "POST", mode: "cors", keepalive: true,
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify([signal]),
-      }).catch(() => {});
-    } catch (e) {}
-  });
+  const play = "https://play.google.com/store/apps/details?id=com.arturperec.fortynine";
+  document.querySelectorAll('a[href^="https://apps.apple.com/"]:not([data-keep])').forEach((a) => a.setAttribute("href", play));
 })();
 
 // Language: remember a pick from the menus; on a first visit to the English home page, follow the browser's language.
@@ -476,28 +441,8 @@ document.querySelectorAll("[data-hold]").forEach((button) => {
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 })();
 
-// The Android waiting list opens in a window wherever it's offered, instead of sending you to the foot of the page.
-(() => {
-  const dialog = document.getElementById("android-pop");
-  if (!dialog || typeof dialog.showModal !== "function") return;
-  dialog.tabIndex = -1;
-  const open = () => {
-    document.querySelectorAll("dialog[open]").forEach((d) => d.close());
-    dialog.showModal();
-    dialog.focus();
-  };
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href="#android"]');
-    if (!link || dialog.contains(link)) return;
-    e.preventDefault();
-    open();
-  });
-  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-})();
-
 // On a computer, the header's "Get 49" (and the bar's copy of it) asks which phone: iPhone (the App Store) or
-// Android (the test's steps, the window above). Phones go straight to their own way in.
+// Android (Google Play). Phones go straight to their own way in.
 (() => {
   const dialog = document.getElementById("join-pop");
   if (!dialog || typeof dialog.showModal !== "function") return;

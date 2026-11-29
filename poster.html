@@ -9,15 +9,17 @@
   <meta name="theme-color" content="#12110f">
   <!-- The QR code on the printed posters (marketing/posters in the source repo) opens this page. It sends
        TelemetryDeck one anonymous Poster.opened event (a random number made for this visit only, no cookie,
-       with the kind of phone: ios, android or other), then forwards: an Android phone to the Android test's steps (the closed test on Google Play)
-       on the Polish home page, tagged ?from=poster so page.js counts taps on those steps (Poster.androidStep), anything else to the App Store (since the launch on 2026-11-11; before that the
+       with the kind of phone: ios, android or other), then forwards: an Android phone to 49 on Google Play (since the Android release on 2026-11-29; before that the
+       Android test's steps on the Polish home page), anything else to the App Store (since the launch on 2026-11-11; before that the
        posters' own TestFlight link, the Poster group). One code serves both phones.
        stats/collect.py counts the events as poster scans, apart from players. poster.js also adds one to our own
        scan counter for the day and kind of phone (stats/poster-counter in the source repo, from 2026-11-14).
        The App Store link carries App Analytics' campaign tags (pt=129629049, the provider id; ct=poster, since
-       2026-11-12), so poster downloads show under Analytics, Acquisition, Campaigns. Keep the three copies alike. When 49 comes to Android, point ANDROID at Google Play. -->
+       2026-11-12), so poster downloads show under Analytics, Acquisition, Campaigns. The Google Play link carries
+       referrer=utm_source=poster&utm_medium=qr, so Play Console's acquisition reports show the poster installs too.
+       Keep the copies alike (here, the button and poster.js). -->
   <meta http-equiv="refresh" content="3; url=https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&amp;ct=poster&amp;mt=8">
-<script src="site/poster.js?v=d8304440"></script>
+<script src="site/poster.js?v=4445d934"></script>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/tab-49b-64.png">
   <link rel="apple-touch-icon" href="assets/home-icon-180.png">
   <style>
@@ -32,7 +34,7 @@
   <main>
     <p id="going">Otwieram 49 w App Store.</p>
     <a class="button" id="go" href="https://apps.apple.com/app/apple-store/id6823997426?pt=129629049&amp;ct=poster&amp;mt=8">Pobierz 49</a>
-    <small>Masz Androida? <a href="pl/?from=poster#android">Dołącz do testów</a></small>
+    <small>Masz Androida? <a href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine&amp;referrer=utm_source%3Dposter%26utm_medium%3Dqr">Pobierz 49 z Google Play</a></small>
     <small>Więcej o grze: <a href="pl/">49game.github.io/pl</a></small>
   </main>
 </body>
