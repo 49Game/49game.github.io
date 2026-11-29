@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/tab-49b-32.png">
   <link rel="apple-touch-icon" href="assets/home-icon-180.png">
   <link rel="preload" href="site/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site/style.css?v=f52822ad">
+  <link rel="stylesheet" href="site/style.css?v=7f1ce829">
   <script src="site/jsflag.js?v=ab8d7844"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
   </nav>
   <details class="lang">
     <summary aria-label="Language: English">EN</summary>
-    <ul class="lang__menu"><li><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></li><li><a href="pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul>
+    <ul class="lang__menu"><li><a href="./trailer.html" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></li><li><a href="pl/trailer.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="de/trailer.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="fr/trailer.html" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="es/trailer.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="pt-br/trailer.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="it/trailer.html" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="ja/trailer.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="ko/trailer.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul>
   </details>
   <a class="button nav__action" href="https://apps.apple.com/app/id6823997426" data-join>Get 49</a>
 </header>
@@ -49,16 +49,29 @@
 <main class="film" id="top">
   <a class="film__back" href="./" data-back><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
   <h1 class="sr-only">The 49 trailer</h1>
-  <section class="film__part" id="film">
-    <video class="film__video film__video--wide" controls playsinline preload="none" poster="site/assets/promo.webp?v=2" width="1280" height="720"><source src="site/assets/promo.mp4?v=6" type="video/mp4"></video>
-    <video class="film__video film__video--tall" controls playsinline preload="none" poster="site/assets/promo-mobile.webp?v=2" width="720" height="1280"><source src="site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+  <section class="film__part" id="film" aria-labelledby="film-name">
+    <h2 class="film__name" id="film-name">The launch film</h2>
+    <video class="film__video film__video--wide" controls playsinline preload="none" poster="site/assets/promo.webp?v=2" width="1280" height="720" aria-labelledby="film-name"><source src="site/assets/promo.mp4?v=6" type="video/mp4"></video>
+    <video class="film__video film__video--tall" controls playsinline preload="none" poster="site/assets/promo-mobile.webp?v=2" width="720" height="1280" aria-labelledby="film-name"><source src="site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>Read the film’s words<i aria-hidden="true"></i></summary>
+      <div class="film__text"><ol><li><b>Find 1 to 49.</b> In order, as fast as you can.</li><li><b>49 Focus Booster.</b> A one-minute focus game for iPhone and Android.</li><li><b>Points, combos, ×3.</b> ×2 at a combo of 5. ×3 at 15.</li><li><b>Race your friends.</b> Same board for everyone.</li><li><b>Or steal from them.</b> Tap it first and it’s yours.</li><li><b>A new board every day.</b> The same for everyone.</li><li><b>Special days get their own boards.</b> Halloween, Dog Day, Cat Day and Valentine’s Day.</li><li><b>A minute a day.</b> Free on the App Store and Google Play. Out now on Android too. At the end, 49game.github.io and a QR code to scan with your phone camera.</li></ol></div>
+    </details>
   </section>
-  <section class="film__part" id="gameplay">
-    <video class="film__video film__video--phone" controls playsinline preload="none" poster="site/assets/preview.webp?v=2" width="886" height="1920"><source src="site/assets/trailer.mp4" type="video/mp4"></video>
+  <section class="film__part" id="gameplay" aria-labelledby="gameplay-name">
+    <h2 class="film__name" id="gameplay-name">The gameplay recording</h2>
+    <video class="film__video film__video--phone" controls playsinline preload="none" poster="site/assets/preview.webp?v=2" width="886" height="1920" aria-labelledby="gameplay-name"><source src="site/assets/trailer.mp4" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>Read the recording’s words<i aria-hidden="true"></i></summary>
+      <div class="film__text"><ol><li><b>As fast as you can.</b> Tap 1 to 49.</li><li><b>Play it your way.</b> Boards from 3 × 3 to 11 × 11.</li><li><b>Points, combos, ×3.</b> Competitive.</li><li><b>Play it your way.</b> Relax, Endless and Letters.</li><li><b>A new Daily every day.</b> Daily Challenge: six boards, each with its own effects, like Spinning board, Fireflies, Rainbow Ink and Confetti.</li><li><b>Steal numbers from friends.</b> Multiplayer: Steal.</li><li><b>Or race them.</b> Multiplayer: Race.</li><li><b>Climb the world leaderboards.</b> Leaderboards.</li><li><b>Watch your focus improve.</b> Insights.</li><li><b>Every game, analyzed.</b> Game analysis, compared with your best.</li></ol></div>
+    </details>
+  </section>
+  <section class="film__get" aria-labelledby="get-name">
+    <h2 class="film__name" id="get-name">Get 49</h2>
+    <p>Free on the App Store and Google Play.</p>
+    <div class="film__stores"><a class="store-badge" href="https://apps.apple.com/app/id6823997426" data-keep><img src="site/assets/badges/app-store-en.svg" alt="Download on the App Store" width="144" height="48"></a><a class="store-badge play-badge" href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine" data-keep><img src="site/assets/badges/google-play-en.webp" alt="Get it on Google Play" width="161" height="48"></a></div>
   </section>
 </main>
 
 <script type="application/json" id="strings">{"boardLabel": "Schulte table, 4 by 4. Tap the numbers from 1 to 16 in order.", "find": "Find", "foundAll": "Found all", "going": "Keep going. A miss costs you nothing here, but it does in the app.", "doneHint": "Done in <b>{time}</b>. That was 16 numbers. The app has the full boards, up to 49.", "doneLine": "You found all 16 in {time}, with {misses}. In the app, boards go from 3 × 3 to 11 × 11, with a rank for every time.", "missNone": "no misses", "missOne": "1 miss", "missMany": "{n} misses", "s_needs": "Benefits", "s_racing": "Racing", "s_daily": "Daily", "s_styles": "Styles", "s_modes": "Modes", "s_friends": "Multiplayer", "s_steal": "Steal", "s_boards": "Boards", "s_ranks": "Ranks", "s_achievements": "Achievements", "s_mission": "Mission", "s_price": "Price", "s_join": "Play", "s_questions": "Questions"}</script>
-<script src="site/page.js?v=5d916ca4" defer></script>
+<script src="site/page.js?v=83cfeddc" defer></script>
 </body>
 </html>

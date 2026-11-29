@@ -2,7 +2,10 @@
   var IPHONE = 'https://apps.apple.com/app/id6823997426'
   var ANDROID = 'https://play.google.com/store/apps/details?id=com.arturperec.fortynine'
   var pages = ['pl', 'de', 'fr', 'es', 'pt-br', 'it', 'ja', 'ko']
-  var wanted = (navigator.languages || [navigator.language || 'en']).map(function (l) { return l.toLowerCase() })
+  // A language picked in the site's menu comes first, then the browser's.
+  var saved = null
+  try { saved = localStorage.getItem('lang') } catch (e) {}
+  var wanted = (saved ? [saved] : navigator.languages || [navigator.language || 'en']).map(function (l) { return l.toLowerCase() })
   var home = ''
   for (var i = 0; i < wanted.length && !home; i++) {
     var l = wanted[i]

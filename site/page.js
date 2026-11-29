@@ -25,7 +25,9 @@ const say = (key, values = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) =
   document.querySelectorAll('a[href^="https://apps.apple.com/"]:not([data-keep])').forEach((a) => a.setAttribute("href", play));
 })();
 
-// Language: remember a pick from the menus; on a first visit to the English home page, follow the browser's language.
+// Language: remember a pick from the menus. Only the bare root (/, the English home) moves: to the language picked
+// before, or on a first visit to the browser's language. A language's own address (/pl/ and the rest), every trailer
+// and robots stay where they are, and picking English in the menu saves English, so the root stays English.
 (() => {
   const homes = { pl: "pl/", de: "de/", fr: "fr/", es: "es/", pt: "pt-br/", it: "it/", ja: "ja/", ko: "ko/" };
   document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
@@ -38,12 +40,22 @@ const say = (key, values = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) =
     if (e.key !== "Escape") return;
     menus.forEach((m) => { if (m.open) { m.open = false; m.querySelector("summary").focus(); } });
   });
+  // On a trailer, the menu goes to the same film in another language: the trailer asked for (?gameplay) and the
+  // # part come along.
+  if (document.querySelector(".film")) {
+    const keep = () => document.querySelectorAll("a[data-lang]").forEach((a) => {
+      a.setAttribute("href", a.getAttribute("href").split(/[?#]/)[0] + (location.search === "?gameplay" ? "?gameplay" : "") + location.hash);
+    });
+    keep();
+    addEventListener("hashchange", keep);
+    return;
+  }
+  if (!/^\/(index\.html)?$/.test(location.pathname) || /bot|crawl|spider/i.test(navigator.userAgent)) return;
   let saved = null;
   try { saved = localStorage.getItem("lang"); } catch (e) {}
-  if (saved || document.documentElement.lang !== "en" || /bot|crawl|spider/i.test(navigator.userAgent)) return;
-  const wanted = (navigator.languages || [navigator.language || "en"]).map((l) => l.toLowerCase().split("-")[0]);
+  const wanted = (saved ? [saved] : navigator.languages || [navigator.language || "en"]).map((l) => l.toLowerCase().split("-")[0]);
   const first = wanted.find((l) => l === "en" || homes[l]);
-  if (first && first !== "en") location.replace(homes[first] + location.hash);
+  if (first && first !== "en") location.replace(homes[first] + location.search + location.hash);
 })();
 
 const fmt = (s) => {

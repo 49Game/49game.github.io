@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/tab-49b-32.png">
   <link rel="apple-touch-icon" href="../assets/home-icon-180.png">
   <link rel="preload" href="../site/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site/style.css?v=f52822ad">
+  <link rel="stylesheet" href="../site/style.css?v=7f1ce829">
   <script src="../site/jsflag.js?v=ab8d7844"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
   </nav>
   <details class="lang">
     <summary aria-label="언어: 한국어">KO</summary>
-    <ul class="lang__menu"><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="./" hreflang="ko" lang="ko" data-lang="ko" aria-current="page">한국어</a></li></ul>
+    <ul class="lang__menu"><li><a href="../trailer.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../pl/trailer.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../de/trailer.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/trailer.html" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="../es/trailer.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="../pt-br/trailer.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="../it/trailer.html" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="../ja/trailer.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="./trailer.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="page">한국어</a></li></ul>
   </details>
   <a class="button nav__action" href="https://apps.apple.com/app/id6823997426" data-join>49 받기</a>
 </header>
@@ -49,16 +49,29 @@
 <main class="film" id="top">
   <a class="film__back" href="./" data-back><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</a>
   <h1 class="sr-only">49 예고편</h1>
-  <section class="film__part" id="film">
-    <video class="film__video film__video--wide" controls playsinline preload="none" poster="../site/assets/promo.webp?v=2" width="1280" height="720"><source src="../site/assets/promo.mp4?v=6" type="video/mp4"></video>
-    <video class="film__video film__video--tall" controls playsinline preload="none" poster="../site/assets/promo-mobile.webp?v=2" width="720" height="1280"><source src="../site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+  <section class="film__part" id="film" aria-labelledby="film-name">
+    <h2 class="film__name" id="film-name">출시 영상</h2>
+    <video class="film__video film__video--wide" controls playsinline preload="none" poster="../site/assets/promo.webp?v=2" width="1280" height="720" aria-labelledby="film-name"><source src="../site/assets/promo.mp4?v=6" type="video/mp4"></video>
+    <video class="film__video film__video--tall" controls playsinline preload="none" poster="../site/assets/promo-mobile.webp?v=2" width="720" height="1280" aria-labelledby="film-name"><source src="../site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>영상 속 문구 읽기<i aria-hidden="true"></i></summary>
+      <div class="film__text"><p class="film__note">영상 속 문구는 영어예요. 한국어로 옮기면 다음과 같아요.</p><ol><li><b>1부터 49까지 찾으세요.</b> 순서대로, 최대한 빨리.</li><li><b>49 Focus Booster.</b> iPhone과 Android용 1분 집중력 게임.</li><li><b>점수, 콤보, ×3.</b> 콤보 5에서 ×2, 15에서 ×3.</li><li><b>친구와 겨뤄 보세요.</b> 모두에게 같은 보드.</li><li><b>아니면 숫자를 빼앗으세요.</b> 먼저 탭하는 사람이 가져가요.</li><li><b>매일 새로운 보드.</b> 모두에게 같은 보드.</li><li><b>특별한 날에는 전용 보드가 있어요.</b> 핼러윈, 개의 날, 고양이의 날, 밸런타인데이.</li><li><b>하루 1분.</b> App Store와 Google Play에서 무료예요. 이제 Android에서도 만날 수 있어요. 마지막에 49game.github.io와 휴대전화 카메라로 스캔하는 QR 코드.</li></ol></div>
+    </details>
   </section>
-  <section class="film__part" id="gameplay">
-    <video class="film__video film__video--phone" controls playsinline preload="none" poster="../site/assets/preview.webp?v=2" width="886" height="1920"><source src="../site/assets/trailer.mp4" type="video/mp4"></video>
+  <section class="film__part" id="gameplay" aria-labelledby="gameplay-name">
+    <h2 class="film__name" id="gameplay-name">게임 플레이 녹화</h2>
+    <video class="film__video film__video--phone" controls playsinline preload="none" poster="../site/assets/preview.webp?v=2" width="886" height="1920" aria-labelledby="gameplay-name"><source src="../site/assets/trailer.mp4" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>녹화 속 문구 읽기<i aria-hidden="true"></i></summary>
+      <div class="film__text"><p class="film__note">영상 속 문구는 영어예요. 한국어로 옮기면 다음과 같아요.</p><ol><li><b>최대한 빨리.</b> 1부터 49까지 탭하세요.</li><li><b>원하는 방식으로 플레이하세요.</b> 3 × 3부터 11 × 11까지의 보드.</li><li><b>점수, 콤보, ×3.</b> 경쟁.</li><li><b>원하는 방식으로 플레이하세요.</b> 릴랙스, 무한, 문자.</li><li><b>매일 새로운 일일 챌린지.</b> 일일 챌린지: 보드 6개, 각각 고유한 효과. 회전 보드, 반딧불이, 무지개 잉크, 색종이 등.</li><li><b>친구의 숫자를 빼앗으세요.</b> 멀티플레이: 스틸.</li><li><b>아니면 레이스로 겨뤄 보세요.</b> 멀티플레이: 레이스.</li><li><b>세계 순위표에서 순위를 올리세요.</b> 순위표.</li><li><b>집중력이 좋아지는 걸 확인하세요.</b> 인사이트.</li><li><b>모든 게임을 분석해요.</b> 게임 분석, 내 최고 기록과 비교.</li></ol></div>
+    </details>
+  </section>
+  <section class="film__get" aria-labelledby="get-name">
+    <h2 class="film__name" id="get-name">49 받기</h2>
+    <p>App Store와 Google Play에서 무료예요.</p>
+    <div class="film__stores"><a class="store-badge" href="https://apps.apple.com/app/id6823997426" data-keep><img src="../site/assets/badges/app-store-ko.svg" alt="App Store에서 다운로드" width="144" height="48"></a><a class="store-badge play-badge" href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine" data-keep><img src="../site/assets/badges/google-play-ko.webp" alt="Google Play에서 다운로드" width="161" height="48"></a></div>
   </section>
 </main>
 
 <script type="application/json" id="strings">{"boardLabel": "슐테 테이블, 4 × 4. 1부터 16까지 숫자를 순서대로 탭하세요.", "find": "찾기", "foundAll": "찾은 숫자", "going": "계속하세요. 여기서는 실수해도 손해가 없지만, 앱에서는 달라요.", "doneHint": "<b>{time}</b> 만에 완료했어요. 숫자 16개였어요. 앱에는 49까지 전체 보드가 있어요.", "doneLine": "{misses} 16개를 모두 {time} 만에 찾았어요. 앱의 보드는 3 × 3부터 11 × 11까지 있고, 모든 기록에 랭크가 매겨져요.", "missNone": "실수 없이", "missOne": "실수 1번 하고", "missMany": "실수 {n}번 하고", "s_needs": "효과", "s_racing": "레이싱", "s_daily": "매일", "s_styles": "스타일", "s_modes": "모드", "s_friends": "멀티플레이", "s_steal": "스틸", "s_boards": "판", "s_ranks": "랭크", "s_achievements": "업적", "s_mission": "미션", "s_price": "가격", "s_join": "플레이", "s_questions": "질문"}</script>
-<script src="../site/page.js?v=5d916ca4" defer></script>
+<script src="../site/page.js?v=83cfeddc" defer></script>
 </body>
 </html>

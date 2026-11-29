@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/tab-49b-32.png">
   <link rel="apple-touch-icon" href="../assets/home-icon-180.png">
   <link rel="preload" href="../site/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site/style.css?v=f52822ad">
+  <link rel="stylesheet" href="../site/style.css?v=7f1ce829">
   <script src="../site/jsflag.js?v=ab8d7844"></script>
 </head>
 <body>
@@ -41,7 +41,7 @@
   </nav>
   <details class="lang">
     <summary aria-label="Lingua: Italiano">IT</summary>
-    <ul class="lang__menu"><li><a href="../" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="../es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="./" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></li><li><a href="../ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul>
+    <ul class="lang__menu"><li><a href="../trailer.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../pl/trailer.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="../de/trailer.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/trailer.html" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="../es/trailer.html" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="../pt-br/trailer.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português (Brasil)</a></li><li><a href="./trailer.html" hreflang="it" lang="it" data-lang="it" aria-current="page">Italiano</a></li><li><a href="../ja/trailer.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/trailer.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li></ul>
   </details>
   <a class="button nav__action" href="https://apps.apple.com/app/id6823997426" data-join>Scarica 49</a>
 </header>
@@ -49,16 +49,29 @@
 <main class="film" id="top">
   <a class="film__back" href="./" data-back><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Indietro</a>
   <h1 class="sr-only">Il trailer di 49</h1>
-  <section class="film__part" id="film">
-    <video class="film__video film__video--wide" controls playsinline preload="none" poster="../site/assets/promo.webp?v=2" width="1280" height="720"><source src="../site/assets/promo.mp4?v=6" type="video/mp4"></video>
-    <video class="film__video film__video--tall" controls playsinline preload="none" poster="../site/assets/promo-mobile.webp?v=2" width="720" height="1280"><source src="../site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+  <section class="film__part" id="film" aria-labelledby="film-name">
+    <h2 class="film__name" id="film-name">Il video di lancio</h2>
+    <video class="film__video film__video--wide" controls playsinline preload="none" poster="../site/assets/promo.webp?v=2" width="1280" height="720" aria-labelledby="film-name"><source src="../site/assets/promo.mp4?v=6" type="video/mp4"></video>
+    <video class="film__video film__video--tall" controls playsinline preload="none" poster="../site/assets/promo-mobile.webp?v=2" width="720" height="1280" aria-labelledby="film-name"><source src="../site/assets/promo-mobile.mp4?v=6" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>Leggi i testi del video<i aria-hidden="true"></i></summary>
+      <div class="film__text"><p class="film__note">Nel video è tutto in inglese. Eccolo in italiano.</p><ol><li><b>Trova da 1 a 49.</b> In ordine, il più in fretta possibile.</li><li><b>49 Focus Booster.</b> Un gioco di concentrazione da un minuto per iPhone e Android.</li><li><b>Punti, combo, ×3.</b> ×2 con una combo di 5. ×3 con 15.</li><li><b>Sfida i tuoi amici.</b> La stessa griglia per tutti.</li><li><b>Oppure ruba i loro numeri.</b> Chi tocca per primo un numero se lo prende.</li><li><b>Una griglia nuova ogni giorno.</b> La stessa per tutti.</li><li><b>I giorni speciali hanno le loro griglie.</b> Halloween, Giornata del cane, Giornata del gatto e San Valentino.</li><li><b>Un minuto al giorno.</b> Gratis sull’App Store e su Google Play. Ora anche su Android. Alla fine, 49game.github.io e un codice QR da inquadrare con la fotocamera del telefono.</li></ol></div>
+    </details>
   </section>
-  <section class="film__part" id="gameplay">
-    <video class="film__video film__video--phone" controls playsinline preload="none" poster="../site/assets/preview.webp?v=2" width="886" height="1920"><source src="../site/assets/trailer.mp4" type="video/mp4"></video>
+  <section class="film__part" id="gameplay" aria-labelledby="gameplay-name">
+    <h2 class="film__name" id="gameplay-name">La registrazione del gioco</h2>
+    <video class="film__video film__video--phone" controls playsinline preload="none" poster="../site/assets/preview.webp?v=2" width="886" height="1920" aria-labelledby="gameplay-name"><source src="../site/assets/trailer.mp4" type="video/mp4"></video>
+    <details class="faq__item film__words"><summary>Leggi i testi della registrazione<i aria-hidden="true"></i></summary>
+      <div class="film__text"><p class="film__note">Nel video è tutto in inglese. Eccolo in italiano.</p><ol><li><b>Il più in fretta possibile.</b> Tocca da 1 a 49.</li><li><b>Gioca a modo tuo.</b> Griglie da 3 × 3 a 11 × 11.</li><li><b>Punti, combo, ×3.</b> Competitivo.</li><li><b>Gioca a modo tuo.</b> Relax, Infinita e Lettere.</li><li><b>Una sfida nuova ogni giorno.</b> Sfida del giorno: sei griglie, ognuna con i suoi effetti, come Griglia rotante, Lucciole, Inchiostro arcobaleno e Coriandoli.</li><li><b>Ruba numeri ai tuoi amici.</b> Multigiocatore: Furto.</li><li><b>Oppure sfidali in una gara.</b> Multigiocatore: Gara.</li><li><b>Scala le classifiche mondiali.</b> Classifiche.</li><li><b>Guarda la tua concentrazione migliorare.</b> Statistiche.</li><li><b>Ogni partita, analizzata.</b> Analisi della partita, confrontata con la tua migliore.</li></ol></div>
+    </details>
+  </section>
+  <section class="film__get" aria-labelledby="get-name">
+    <h2 class="film__name" id="get-name">Scarica 49</h2>
+    <p>Gratis sull’App Store e su Google Play.</p>
+    <div class="film__stores"><a class="store-badge" href="https://apps.apple.com/app/id6823997426" data-keep><img src="../site/assets/badges/app-store-it.svg" alt="Scarica su App Store" width="144" height="48"></a><a class="store-badge play-badge" href="https://play.google.com/store/apps/details?id=com.arturperec.fortynine" data-keep><img src="../site/assets/badges/google-play-it.webp" alt="Disponibile su Google Play" width="161" height="48"></a></div>
   </section>
 </main>
 
 <script type="application/json" id="strings">{"boardLabel": "Tabella di Schulte, 4 per 4. Tocca i numeri da 1 a 16 in ordine.", "find": "Trova", "foundAll": "Trovati tutti", "going": "Continua così. Qui un errore non ti costa nulla, ma nell’app sì.", "doneHint": "Fatto in <b>{time}</b>. Erano 16 numeri. L’app ha le griglie complete, fino a 49.", "doneLine": "Hai trovato tutti e 16 in {time}, con {misses}. Nell’app le griglie vanno da 3 × 3 a 11 × 11, con un grado per ogni tempo.", "missNone": "zero errori", "missOne": "1 errore", "missMany": "{n} errori", "s_needs": "Benefici", "s_racing": "Corse", "s_daily": "Quotidiano", "s_styles": "Stili", "s_modes": "Modalità", "s_friends": "Multigiocatore", "s_steal": "Furto", "s_boards": "Griglie", "s_ranks": "Gradi", "s_achievements": "Obiettivi", "s_mission": "Missione", "s_price": "Prezzo", "s_join": "Gioca", "s_questions": "Domande"}</script>
-<script src="../site/page.js?v=5d916ca4" defer></script>
+<script src="../site/page.js?v=83cfeddc" defer></script>
 </body>
 </html>

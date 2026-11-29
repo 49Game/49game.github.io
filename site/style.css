@@ -586,9 +586,22 @@ html:not(.on-android) .link--iphone { display: none; }
 .done[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .done::backdrop { background: rgba(18, 17, 15, 0.78); }
 /* The trailer page (trailer.html beside each home page): the home page's header, a way back, then the films one under
-   the other, each as large as the screen allows. The one asked for comes first (page.js), and starts. */
-.film { --head: calc((var(--margin) + 3.25rem) * var(--zoom, 1)); --room: calc(100svh - var(--head) - 5.5rem); display: grid; gap: 0.5rem; padding: var(--head) var(--margin) 4rem; }
-.film__part + .film__part { margin-top: clamp(2.5rem, 6svh, 4rem); }
+   the other, each as large as the screen allows with its name above and "Read the film's words" beneath it. The one
+   asked for comes first (page.js), and starts. */
+.film { --head: calc((var(--margin) + 3.25rem) * var(--zoom, 1)); --room: calc(100svh - var(--head) - 10.75rem); display: grid; gap: 0.5rem; padding: var(--head) var(--margin) 4rem; }
+.film__part + .film__part, .film__get { margin-top: clamp(2.5rem, 6svh, 4rem); }
+/* Each film is named above it, its words (what it shows on screen, in the page's language) fold out beneath it, and
+   the stores close the page, so the way to the app is there with the films off too. */
+.film__name { margin-bottom: 0.6rem; font-size: var(--step-small); font-weight: 600; line-height: 1.3; letter-spacing: 0.04em; color: var(--gold); text-align: center; }
+.film__words { width: min(100%, 40rem); margin-top: 0.75rem; }
+.film__text { display: grid; gap: 0.75rem; padding: 0.25rem 1.25rem 1.2rem; font-size: 1rem; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.film__text .film__note { max-width: none; padding: 0; }
+.film__text ol { display: grid; gap: 0.6rem; }
+.film__text b { color: var(--ink); font-weight: 600; }
+.film__get { display: grid; justify-items: center; gap: 0.75rem; text-align: center; }
+.film__get .film__name { margin-bottom: 0; }
+.film__get p { color: var(--muted); }
+.film__stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 .film__back { justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; color: var(--muted); text-decoration: none; font-size: var(--step-small); transition: color 200ms ease; }
 .film__back:hover { color: var(--ink); }
 .film__back svg { color: var(--gold); }
@@ -597,9 +610,9 @@ html:not(.on-android) .link--iphone { display: none; }
 .film__video--wide { aspect-ratio: 16 / 9; width: min(100%, calc(var(--room) * 16 / 9)); }
 .film__video--tall { aspect-ratio: 9 / 16; display: none; width: min(100%, calc(var(--room) * 9 / 16)); }
 .film__video--phone { aspect-ratio: 886 / 1920; width: min(100%, calc(var(--room) * 886 / 1920)); border-radius: 1.5rem; }
-/* Up to 900px the header is in the flow, not over the page: the room for a film is the screen less the header, "Back"
-   and a little space beneath. */
-@media (max-width: 900px) { .film { --head: 0.25rem; --room: calc(100svh - 9rem); } }
+/* Up to 900px the header is in the flow, not over the page: the room for a film is the screen less the header, "Back",
+   its name and a little space beneath. */
+@media (max-width: 900px) { .film { --head: 0.25rem; --room: calc(100svh - 11rem); } }
 @media (max-width: 600px) {
   .film__video--wide { display: none; }
   .film__video--tall { display: block; }
