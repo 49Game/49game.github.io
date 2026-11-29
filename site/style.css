@@ -171,7 +171,7 @@ html:not(.on-android) .link--iphone { display: none; }
   .top__phones .phone { height: min(84cqh, 110cqw); }
   .top__facts { order: 1; gap: min(1rem, 2svh) 1rem; margin-top: min(1.5rem, 3svh); padding-top: min(1.25rem, 2.5svh); }
 }
-/* Big monitors: the words, buttons and facts grow, and the menu bars with them, with the screen, like the phones beside them, instead of stopping at a laptop's size. Only as far as the height allows, so the top still fits a wide, short screen. The space above the top grows by as much, so the bigger menu never overlaps it. */
+/* Big monitors: the top's words, buttons, facts and menu bars grow with the screen, as far as its height allows. The space above the top grows as much, so the bigger menu never overlaps it. */
 .top__text, .nav, .topbar { zoom: var(--zoom, 1); }
 @media (min-width: 1700px) and (min-height: 1040px) { :root { --zoom: 1.15; } }
 @media (min-width: 1950px) and (min-height: 1080px) { :root { --zoom: 1.3; } }
@@ -536,9 +536,8 @@ html:not(.on-android) .link--iphone { display: none; }
 /* Phone and tablet portrait: the stage becomes the first picture, then releases. */
 @media (max-width: 900px) {
   :root { --stage: 100vw; }
-  /* The header wraps when its words outgrow the row (a long language, bigger text), the Get button going to a row of
-     its own on the right, and its two menus open from the header's right edge, kept within the screen: they hang from
-     the header, not from their buttons, whose place changes with the words beside them. */
+  /* The header wraps when its words outgrow the row, the Get button on a row of its own. Its two menus hang from the
+     header's right edge, not their buttons (which move with the words), so they stay on screen. */
   .nav { position: relative; flex-wrap: wrap; justify-content: flex-end; padding: 0.75rem var(--margin); gap: 0.25rem 1rem; }
   .nav .lang { position: static; }
   .nav .lang__menu, .nav__sheet { top: calc(100% - 0.5rem); right: var(--margin); min-width: min(12rem, 100% - 2 * var(--margin)); max-width: calc(100% - 2 * var(--margin)); }
@@ -608,6 +607,7 @@ html:not(.on-android) .link--iphone { display: none; }
   .wait__play .android-glyph { display: none; }
   /* Play it now's heading a little smaller, so its longest word (maintenant) fits a small phone whole. */
   .join .head { font-size: 1.4rem; }
+  .topbar__home { display: none; }
 }
 /* From a quarter larger text up, the phone's top bar wraps too, the Get button under the menus, instead of one row
    running past the edge. */
@@ -615,16 +615,25 @@ html:not(.on-android) .link--iphone { display: none; }
   .topbar { align-items: flex-start; }
   .topbar__home { flex: none; padding-top: 0.4rem; }
   .topbar__actions { flex-wrap: wrap; }
-  .topbar .button { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; }
+  /* Nothing wider than the phone: long words break, headlines cap at 12vw, grids go to one column. */
+  body, p, .join .head, .join .button { overflow-wrap: anywhere; hyphens: auto; }
+  :root { --step-head: min(clamp(2rem, 1.3rem + 3.2vw, 4rem), 12vw); }
+  .button { max-width: 100%; white-space: normal; text-align: center; line-height: 1.15; padding-block: 0.6rem; }
+  .top__facts, .drill__mosaic { grid-template-columns: minmax(0, 1fr); }
+  [data-ui] .frag__week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-ui] .frag__axis, .bars li { flex-wrap: wrap; }
+  .ranks tbody th img { max-width: 100%; object-fit: contain; object-position: left; }
+}
+@media (max-width: 19.5em) {
+  .styles__body { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* The pop-up after a finished board: a gold sheet over a dark backdrop. */
 .done { width: min(44rem, calc(100vw - 2 * var(--margin))); max-height: calc(100svh - 2 * var(--margin)); padding: 0; border: 0; border-radius: 0; background: var(--gold); color: var(--field-ink); overflow: auto; }
 .done[open] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .done::backdrop { background: rgba(18, 17, 15, 0.78); }
-/* The trailer page (trailer.html beside each home page): the home page's header, a way back, then the films one under
-   the other, each as large as the screen allows with its name above and "Read the film's words" beneath it. The one
-   asked for comes first (page.js), and starts. */
+/* The trailer page: the home's header, then the films, each as large as the screen allows, its name above and its
+   words beneath. The one asked for comes first (page.js), and starts. */
 .film { --head: calc((var(--margin) + 3.25rem) * var(--zoom, 1)); --room: calc(100svh - var(--head) - 10.75rem); display: grid; gap: 0.5rem; padding: var(--head) var(--margin) 4rem; }
 .film__part + .film__part, .film__get { margin-top: clamp(2.5rem, 6svh, 4rem); }
 /* Each film is named above it, its words (what it shows on screen, in the page's language) fold out beneath it, and
@@ -729,9 +738,8 @@ html:not(.on-android) .link--iphone { display: none; }
   .done__again { flex: 1 1 100%; }
 }
 
-/* Apple's official "Download on the App Store" badge, in the page's language (site/assets/badges), unchanged as
-   Apple's rules ask: at least 40 px tall, with clear space of a quarter of its height around it. It only ever links
-   to the App Store, so Android phones (where every "Get 49" opens the Android steps) keep the text button instead. */
+/* The stores' official badges in the page's language (site/assets/badges), unchanged as their rules ask: at least
+   40 px tall, with clear space of a quarter of their height. */
 .store-badge { display: inline-flex; align-items: center; line-height: 0; flex: none; }
 .store-badge img { display: block; height: 48px; width: auto; }
 .on-android .store-badge { display: none; }
@@ -749,9 +757,8 @@ html:not(.on-android) .hero__actions .hero__qr-label { display: none; }
 .is-pausable { cursor: pointer; }
 .is-pausable:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-/* Everything below the top is laid out and painted only as it nears the screen, so the first screen's work stays
-   small (PageSpeed's blocking time). Each block keeps its last size once seen, so the scrollbar doesn't jump.
-   .laid-out turns it off for good wherever a jump needs true positions: a jump link (page.js), a visit straight to a
-   section, a reload or Back (jsflag.js). Only with scripts on (.js): without them nothing could turn it off, and a
-   link to a section (the doc pages' "Get 49" to #join) would land on a guessed position. */
-html.js:not(.laid-out) main#top > :not(.top) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+/* Below the top, blocks are laid out only as they near the screen (PageSpeed's blocking time), keeping their last
+   size once seen. .laid-out turns it off where a jump needs true positions (page.js, jsflag.js). Only with scripts
+   on, or a link to a section would land on a guess. Not a hidden heading: its clipped box never nears the screen, so
+   screen readers never got its text. */
+html.js:not(.laid-out) main#top > :not(.top, .sr-only) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }

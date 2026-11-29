@@ -57,6 +57,17 @@
 .ach-list .tier { font-size: var(--step-small); color: var(--gold); }
 .ach-list span:last-child { font-size: 1rem; color: var(--muted); line-height: 1.45; }
 
+/* Text set large on a phone (see style.css's 18em): an achievement's medal above its words, so the words get the
+   card's whole width. */
+@media (max-width: 18em) {
+  .ach-list li { grid-template-columns: minmax(0, 1fr); }
+}
+/* Larger still (doubled on a small phone): the header takes two rows, so it scrolls away with the page instead of
+   staying over a third of the screen. */
+@media (max-width: 15em) {
+  .doc .nav--page { position: static; }
+}
+
 @media (max-width: 900px) {
   .doc .nav--page { padding: 0.75rem var(--margin); }
   .page { grid-template-columns: minmax(0, 1fr); }
