@@ -437,7 +437,8 @@ document.querySelectorAll("[data-hold]").forEach((button) => {
   });
 })();
 
-// The QR code for the beta: opened from the hero, closed by its button, Escape or a click outside.
+// The QR code, large: opened from the hero's button or Play it now's code, closed by its button, Escape or a click
+// outside.
 (() => {
   const dialog = document.getElementById("qr");
   if (!dialog || typeof dialog.showModal !== "function") return;

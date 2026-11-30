@@ -457,6 +457,9 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .join__go .join__qr { flex-basis: 100%; max-width: max-content; }
 .join__qr { display: grid; grid-template-columns: 8.5rem minmax(0, 24ch); align-items: center; gap: 1.5rem; padding: 1.25rem 1.75rem 1.25rem 1.25rem; background: var(--surface); }
 .join__qr svg { width: 8.5rem; }
+/* The code itself opens it large (the same window as the QR button). */
+.join__qr-open { display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: zoom-in; }
+.join__qr-open:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .join__qr figcaption { font-size: var(--step-body); line-height: 1.45; }
 .join__lists { display: grid; gap: 1.25rem; align-content: start; }
 .join__wait { font-size: var(--step-lead); }
@@ -588,7 +591,8 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
   .wait__card { grid-template-columns: minmax(0, 1fr); padding: min(1.25rem, 20px); }
   /* The code beside its words, the words beneath it when bigger text leaves no room beside it. */
   .join__qr { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 1.25rem 1rem 1rem; }
-  .join__qr svg { flex: none; width: min(7rem, 100%); }
+  .join__qr-open { flex: none; width: min(7rem, 100%); }
+  .join__qr svg { width: 100%; }
   .join__qr figcaption { flex: 1 1 6rem; min-width: 0; }
   .faq { gap: 1.5rem; }
   .faq__list { gap: 2rem; }
@@ -740,6 +744,9 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .hero__actions { column-gap: 1rem; }
 .hero__actions .hero__qr { width: 3rem; padding: 0; }
 .hero__actions .hero__qr-label { display: none; }
+/* On a phone the top keeps to the two badges (the QR button would sit on a row of its own): the code is in Play it
+   now, where a tap makes it large. */
+@media (max-width: 26.5rem) { .hero__actions .hero__qr { display: none; } }
 
 /* Each looping recording pauses on a click, tap, Enter or Space, and plays again the same way (WCAG 2.2.2, page.js). */
 .is-pausable { cursor: pointer; }
