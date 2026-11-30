@@ -52,6 +52,7 @@
 .ach-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 6px; margin-top: 1.25rem; }
 .ach-list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0.9rem; align-items: start; padding: 0.9rem 1rem; background: var(--surface); }
 .ach-list li[hidden] { display: none; }
+.ach-list img { width: 44px; height: 44px; }
 .ach-list div { display: grid; gap: 0.15rem; }
 .ach-list b { font-weight: 600; line-height: 1.3; }
 .ach-list .tier { font-size: var(--step-small); color: var(--gold); }

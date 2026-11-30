@@ -13,12 +13,9 @@ const shuffle = (list) => {
 const T = (() => { try { return JSON.parse(document.getElementById("strings").textContent); } catch (e) { return {}; } })();
 const say = (key, values = {}) => (T[key] || key).replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-// The phone decides the way in: on Android, every "Get 49" opens 49 on Google Play instead of the App Store,
-// and the hero's Android link steps aside for an "On iPhone?" link that keeps the App Store (data-keep).
-// iPhones see the Android link, computers a Get it on Android button beside Get it on iPhone.
-// The quiet TestFlight line (early features) keeps its link everywhere.
-// (jsflag.js, in the head, has already marked the device on <html>: on-android, on-ios or on-desktop, so the right
-// buttons are there on the first paint.)
+// Every device shows both stores' badges and the QR code, so an iPhone's owner sees 49 is on Android too and can tell
+// friends. On Android, the other "Get 49" links open 49 on Google Play instead of the App Store (the badges keep
+// their own stores, data-keep). jsflag.js, in the head, has already marked the device on <html>.
 (() => {
   if (!document.documentElement.classList.contains("on-android")) return;
   const play = "https://play.google.com/store/apps/details?id=com.arturperec.fortynine";
@@ -123,7 +120,6 @@ const fmt = (s) => {
   if (dialog) {
     const close = () => dialog.close();
     document.getElementById("done-close").addEventListener("click", close);
-    document.getElementById("done-android").addEventListener("click", close);
     document.getElementById("done-again").addEventListener("click", () => { close(); deal(); tiles[0].focus({ preventScroll: true }); });
     dialog.addEventListener("click", (e) => { if (e.target === dialog) close(); });
   }

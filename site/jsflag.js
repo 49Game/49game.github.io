@@ -1,7 +1,7 @@
 document.documentElement.classList.add('js')
-// The device, before the first paint, so the page draws its own buttons straight away (Android: the test's steps,
-// iPhone: the App Store, a computer: both and the QR code). Drawing one set and swapping in another a moment later
-// counted as loading in PageSpeed's Speed Index. page.js does the rest (the Android links).
+// The device, before the first paint (Android drops the iPhone beta line and its "Get 49" links go to Google Play, a
+// computer's "Get 49" asks which phone). Swapping anything a moment later counted as loading in PageSpeed's Speed
+// Index. page.js does the rest.
 ;(function () {
   var ua = navigator.userAgent, root = document.documentElement
   if (/Android/i.test(ua)) root.classList.add('on-android')
