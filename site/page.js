@@ -168,6 +168,17 @@ document.querySelectorAll(".chapter").forEach((chapter) => {
   sections.forEach((s) => io.observe(s));
 });
 
+// Below the top, a block is drawn for good once it is a screen away (style.css skips far ones), so its pictures are
+// ready before it shows and don't blink again when it comes back. After the load, so the first screen comes first.
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const near = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-near"); near.unobserve(e.target); }
+  }, { rootMargin: "100% 0px" });
+  const watch = () => document.querySelectorAll("main#top > :not(.top, .sr-only)").forEach((b) => near.observe(b));
+  document.readyState === "complete" ? watch() : addEventListener("load", watch, { once: true });
+})();
+
 // A jump within the page needs every section's true size first (style.css lays out far sections only near the
 // screen), so the first jump link turns that off before the browser scrolls.
 document.addEventListener("click", (e) => {
@@ -301,7 +312,9 @@ document.addEventListener("click", (e) => {
   if (!videos.length) return;
   // Posters below the top come as the page nears them (tools/website.py moved them to data-poster).
   const later = [...document.querySelectorAll("video[data-poster]")];
-  const show = (v) => { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); };
+  const behind = (v) => { v.style.backgroundImage = `url("${v.getAttribute("poster")}")`; };
+  const show = (v) => { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); behind(v); };
+  videos.filter((v) => v.getAttribute("poster")).forEach(behind);
   if (!("IntersectionObserver" in window)) later.forEach(show);
   else {
     const near = new IntersectionObserver((entries) => {

@@ -75,7 +75,6 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .button--ink:hover { background: #2a2824; }
 .button--quiet { background: var(--ink); color: var(--bg); }
 .button--quiet:hover { background: #fff; }
-.on-android .join__beta { display: none; }
 .button--line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
 .button--line:hover { background: var(--ink); color: var(--bg); }
 .for-desktop, .on-desktop .for-phone { display: none; }
@@ -261,6 +260,9 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
 
 .card-video { display: block; width: 100%; height: auto; border-radius: 14px; }
+/* Each recording's still also lies behind it (page.js), so a phone dropping the still as playback starts shows the
+   same picture instead of a black blink. */
+.phone__screen, .card-video { background-position: center; background-size: cover; background-repeat: no-repeat; }
 .block > .head { margin-bottom: 0.5rem; }
 .figure-line { font-size: var(--step-head); line-height: 1.05; letter-spacing: -0.02em; color: var(--gold); }
 
@@ -450,7 +452,7 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 
 /* Join. */
 .join { padding: var(--section) var(--margin) 0; display: grid; grid-template-columns: var(--anchor) minmax(0, 1fr); column-gap: 0; row-gap: 4rem; align-items: start; }
-.join__now { display: grid; gap: 1.5rem; align-content: start; padding-right: var(--gutter); }
+.join__now { grid-column: 1 / -1; display: grid; gap: 1.5rem; align-content: start; padding-right: var(--gutter); }
 .join__line { max-width: 40ch; font-size: var(--step-lead); line-height: 1.35; }
 /* The way in: the button first, then the computer route as one panel (the code beside its caption). */
 .join__go { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 1rem; margin-top: 0.5rem; }
@@ -461,20 +463,6 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .join__qr-open { display: block; padding: 0; border: 0; background: none; line-height: 0; cursor: zoom-in; }
 .join__qr-open:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .join__qr figcaption { font-size: var(--step-body); line-height: 1.45; }
-.join__lists { display: grid; gap: 1.25rem; align-content: start; }
-.join__wait { font-size: var(--step-lead); }
-.wait { display: grid; gap: 8px; }
-.wait__card { background: var(--surface); padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 1rem; align-content: start; }
-.wait__card--android { background: #1d2420; }
-.wait__small { font-size: var(--step-small); color: var(--muted, inherit); }
-.wait__play { justify-self: start; }
-.wait__label { font-weight: 600; }
-.waitlist { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.waitlist .field { flex: 1 1 14rem; min-height: 3rem; padding: 0.7rem 0.9rem; border: 0; border-radius: 0; background: var(--bg); color: var(--ink); font: inherit; font-size: max(1rem, var(--step-body)); }
-.waitlist .field::placeholder { color: #8d867a; }
-.waitlist-trap { position: absolute; left: -9999px; }
-.waitlist-done { color: var(--gold); }
-.waitlist-error { color: var(--accent); }
 
 /* Questions as reading text. */
 .faq { padding: var(--section) var(--margin) 0; display: grid; gap: 2rem; }
@@ -588,7 +576,6 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
   .join .head { overflow-wrap: break-word; }
   .join .button { max-width: 100%; white-space: normal; overflow-wrap: break-word; text-align: center; line-height: 1.15; padding-block: 0.6rem; padding-inline: min(1.4rem, 22px); }
   /* Bigger text keeps the card's room for its words: its padding stays a phone's. */
-  .wait__card { grid-template-columns: minmax(0, 1fr); padding: min(1.25rem, 20px); }
   /* The code beside its words, the words beneath it when bigger text leaves no room beside it. */
   .join__qr { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 1rem 1.25rem 1rem 1rem; }
   .join__qr-open { flex: none; width: min(7rem, 100%); }
@@ -605,7 +592,6 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 /* Text set large on a phone (a media query's em is the browser's text size: 15em is 240 px at normal size, 480 px
    doubled): the Android button keeps its words and drops the robot beside them. */
 @media (max-width: 15em) {
-  .wait__play .android-glyph { display: none; }
   /* Play it now's heading a little smaller, so its longest word (maintenant) fits a small phone whole. */
   .join .head { font-size: 1.4rem; }
   .topbar__home { display: none; }
@@ -756,5 +742,6 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 /* Below the top, blocks are laid out only as they near the screen (PageSpeed's blocking time), keeping their last
    size once seen. .laid-out turns it off where a jump needs true positions (page.js, jsflag.js). Only with scripts
    on, or a link to a section would land on a guess. Not a hidden heading: its clipped box never nears the screen, so
-   screen readers never got its text. */
-html.js:not(.laid-out) main#top > :not(.top, .sr-only) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+   screen readers never got its text. A block a screen away is drawn for good (page.js, .is-near), so its pictures
+   are there before it shows and don't blink again when it comes back. */
+html.js:not(.laid-out) main#top > :not(.top, .sr-only, .is-near) { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
