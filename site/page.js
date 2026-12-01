@@ -312,7 +312,7 @@ document.addEventListener("click", (e) => {
   if (!videos.length) return;
   // Posters below the top come as the page nears them (tools/website.py moved them to data-poster).
   const later = [...document.querySelectorAll("video[data-poster]")];
-  const behind = (v) => { v.style.backgroundImage = `url("${v.getAttribute("poster")}")`; };
+  const behind = (v) => { if (v.matches(".phone__screen, .card-video")) v.style.backgroundImage = `url("${v.getAttribute("poster")}")`; };
   const show = (v) => { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); behind(v); };
   videos.filter((v) => v.getAttribute("poster")).forEach(behind);
   if (!("IntersectionObserver" in window)) later.forEach(show);
