@@ -673,6 +673,8 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .qr-glyph { width: 1.15rem; height: 1.15rem; flex: none; }
 /* The Android robot, Google's CC BY 3.0 artwork (credited in the footer), before the words on Join on Android. */
 .android-glyph { width: 1.6rem; height: auto; flex: none; margin-right: 0.55rem; }
+/* Discord's own logo in its blue, before each link to the server. */
+.discord-glyph { display: inline-block; width: 1.2em; height: auto; vertical-align: -0.2em; margin-right: 0.35em; }
 .done__qr-open { display: none; }
 @media (max-width: 900px), (hover: none) {
   .hero__qr { width: 3rem; padding: 0; }
