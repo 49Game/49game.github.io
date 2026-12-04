@@ -455,8 +455,10 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .join__now { grid-column: 1 / -1; display: grid; gap: 1.5rem; align-content: start; padding-right: var(--gutter); }
 .join__line { max-width: 40ch; font-size: var(--step-lead); line-height: 1.35; }
 /* The way in: the button first, then the computer route as one panel (the code beside its caption). */
-.join__go { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 1rem; margin-top: 0.5rem; }
-.join__go .join__qr { flex-basis: 100%; max-width: max-content; }
+/* The store badges on one row, the QR panel under them (computers scan it, phones tap a badge). */
+.join__go { display: grid; justify-items: start; gap: 1.5rem; margin-top: 0.5rem; }
+.join__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.join__go .join__qr { max-width: 100%; }
 .join__qr { display: grid; grid-template-columns: 8.5rem minmax(0, 24ch); align-items: center; gap: 1.5rem; padding: 1.25rem 1.75rem 1.25rem 1.25rem; background: var(--surface); }
 .join__qr svg { width: 8.5rem; }
 /* The code itself opens it large (the same window as the QR button). */
@@ -726,6 +728,22 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
    40 px tall, with clear space of a quarter of their height. */
 .store-badge { display: inline-flex; align-items: center; line-height: 0; flex: none; }
 .store-badge img { display: block; height: 48px; width: auto; }
+/* Play it now: the badges larger, beside the QR panel, and Discord's banner under them at the same height. */
+.join__go .store-badge img { height: 64px; }
+.join__discord { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.join__discord p { color: var(--muted); max-width: 34ch; }
+.discord-badge { display: inline-flex; align-items: center; gap: 0.75rem; height: 64px; padding: 0 1.4rem 0 1.15rem; border-radius: 12px; background: #5865f2; color: #fff; text-decoration: none; flex: none; }
+.discord-badge:hover { background: #4752c4; }
+.discord-badge:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.discord-badge svg { width: 40px; height: auto; flex: none; }
+.discord-badge__text { display: grid; line-height: 1.05; }
+.discord-badge__top { font-size: 0.8rem; }
+.discord-badge__name { font-size: 1.65rem; font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 480px) {
+  .join__go .store-badge img { height: 56px; }
+  .discord-badge { height: 56px; }
+  .discord-badge__name { font-size: 1.45rem; }
+}
 .button--store { display: none; }
 /* Beside the badge the hero's buttons keep one row: the QR button is its 48 px icon (its label stays for screen
    readers), and the gap is 16 px, still more than the badge's clear space (12 px). */
