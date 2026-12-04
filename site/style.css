@@ -492,9 +492,11 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; }
 .foot__legal { justify-self: end; display: flex; gap: 1rem; }
-.foot__langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.foot__langs { grid-column: 1 / 3; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+/* Discord on the right, under the privacy link, level with the languages. */
+.foot__discord { grid-column: 3; justify-self: end; }
 .foot__langs a[aria-current] { color: var(--gold); }
-.foot__credits { grid-column: 1 / -1; max-width: 90ch; }
+.foot__credits { grid-column: 1 / -1; }
 .foot__credits a { color: var(--muted); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* Motion. Content is in place on first paint; these only move what is already there. */
@@ -589,6 +591,7 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
   .foot { margin-top: 20svh; grid-template-columns: 1fr; gap: 0.5rem; }
   .foot__links { justify-content: flex-start; }
   .foot__legal { justify-self: start; }
+  .foot__langs, .foot__discord { grid-column: 1 / -1; justify-self: start; }
 }
 
 /* Text set large on a phone (a media query's em is the browser's text size: 15em is 240 px at normal size, 480 px
