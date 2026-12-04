@@ -456,7 +456,7 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
 .join__line { max-width: 40ch; font-size: var(--step-lead); line-height: 1.35; }
 /* The way in: the button first, then the computer route as one panel (the code beside its caption). */
 /* The store badges on one row, the QR panel under them (computers scan it, phones tap a badge). */
-.join__go { display: grid; justify-items: start; gap: 1.5rem; margin-top: 0.5rem; }
+.join__go { display: grid; justify-items: start; gap: 2.5rem; margin-top: 0.5rem; }
 .join__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .join__go .join__qr { max-width: 100%; }
 .join__qr { display: grid; grid-template-columns: 8.5rem minmax(0, 24ch); align-items: center; gap: 1.5rem; padding: 1.25rem 1.75rem 1.25rem 1.25rem; background: var(--surface); }
@@ -728,10 +728,12 @@ h1, h2, h3 { font-weight: 400; text-wrap: balance; }
    40 px tall, with clear space of a quarter of their height. */
 .store-badge { display: inline-flex; align-items: center; line-height: 0; flex: none; }
 .store-badge img { display: block; height: 48px; width: auto; }
-/* Play it now: the badges larger, beside the QR panel, and Discord's banner under them at the same height. */
+/* Play it now: the badges larger, the QR panel under them. Discord's banner (Questions) at the badges' height. */
 .join__go .store-badge img { height: 64px; }
-.join__discord { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-.join__discord p { color: var(--muted); max-width: 34ch; }
+/* Questions: the support line and, under it, Discord's banner with its line. */
+.faq__ask { display: grid; gap: 1.25rem; justify-items: start; }
+.faq__discord { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.faq__discord p { max-width: 30ch; }
 .discord-badge { display: inline-flex; align-items: center; gap: 0.75rem; height: 64px; padding: 0 1.4rem 0 1.15rem; border-radius: 12px; background: #5865f2; color: #fff; text-decoration: none; flex: none; }
 .discord-badge:hover { background: #4752c4; }
 .discord-badge:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
