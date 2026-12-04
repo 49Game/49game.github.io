@@ -23,6 +23,7 @@ Key facts:
 - Languages: English, Polish, German, French, Spanish, Brazilian Portuguese, Italian, Japanese, Korean.
 - Data: there is no account to create. On iPhone, games and stats are kept on the iPhone and sync through the player's own iCloud, multiplayer rooms and player profiles (nickname, ratings, recent games) are stored in iCloud so other players can see them, and Game Center is optional. On Android, games are kept on the phone with a copy in Google Play Games' saved games, and multiplayer, profiles and leaderboards run on Google's Firebase, signed in with Play Games. Anonymous usage statistics (no names or game history) can be turned off in Settings. The free version shows ads from Google AdMob. On iPhone, new features come first to the open TestFlight beta: https://testflight.apple.com/join/G4XsUyyB. Details: https://49game.github.io/privacy.html
 - Support: contact49game@icloud.com (or https://github.com/49Game/49game.github.io/issues)
+- Community: the 49 Discord server, https://discord.gg/HC2j8QWGpG (daily times, room codes, ideas, in 9 languages)
 
 ## Pages
 
