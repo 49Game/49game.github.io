@@ -391,30 +391,6 @@ document.addEventListener("click", (e) => {
   sweep();
 })();
 
-// A minute a day: one slider drives the clause and the screen.
-(() => {
-  const range = document.getElementById("day-range");
-  if (!range) return;
-  const root = range.closest(".day");
-  const track = range.parentElement;
-  const clauses = [...root.querySelectorAll(".day__clause")];
-  const frags = [...root.querySelectorAll(".frag")];
-  const stops = [...root.querySelectorAll(".day__stops li")];
-  const set = (i) => {
-    range.value = i;
-    track.style.setProperty("--v", i);
-    clauses.forEach((el) => el.classList.toggle("is-on", +el.dataset.step === i));
-    frags.forEach((el) => el.classList.toggle("is-on", +el.dataset.step === i));
-    stops.forEach((el, k) => el.classList.toggle("is-on", k === i));
-    clauses.forEach((el) => el.querySelector("button").setAttribute("aria-pressed", String(+el.dataset.step === i)));
-    range.setAttribute("aria-valuetext", `${stops[i].textContent}: ${clauses[i].textContent}`);
-  };
-  clauses.forEach((el) => el.querySelector("button").addEventListener("click", () => set(+el.dataset.step)));
-  range.addEventListener("input", () => set(Number(range.value)));
-  stops.forEach((el, k) => el.addEventListener("click", () => set(k)));
-  set(0);
-})();
-
 // The trailer on the hero's front phone has its own pause button. A video paused there is "held": scrolling doesn't
 // start it again, only its own button (or a click on it) does (also with less motion, where nothing starts by itself).
 document.querySelectorAll("[data-hold]").forEach((button) => {

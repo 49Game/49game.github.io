@@ -39,7 +39,7 @@
   <link rel="preload" href="site/assets/badges/google-play-en.webp" as="image" type="image/webp">
   <link rel="preload" href="site/assets/preview.webp?v=2" as="image" type="image/webp" fetchpriority="high">
   <link rel="preload" href="site/assets/menu.webp?v=5" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="site/style.css?v=4a48af42">
+  <link rel="stylesheet" href="site/style.css?v=37c4214e">
   <script src="site/jsflag.js?v=684ba0d6"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "49 - Focus Booster: the 49 game for iPhone and Android", "url": "https://49game.github.io/", "inLanguage": "en", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://49game.github.io/assets/og-49-square.jpg", "width": 1200, "height": 1200}, "image": ["https://49game.github.io/assets/og-49-square.jpg", "https://49game.github.io/assets/og-49f.jpg"]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "49 - Focus Booster", "alternateName": ["49 game", "49 Schulte table game"], "url": "https://49game.github.io/"}</script>
@@ -171,93 +171,6 @@
       <p>A day is enough for the same drill. No race car needed.</p>
     </div>
   </div>
-</section>
-
-<section class="day" id="daily" aria-labelledby="day-title">
-  <div class="day__fields">
-    <div class="day__words field-sage">
-      <h2 class="head" id="day-title">A minute a day</h2>
-      <ol class="day__clauses">
-        <li class="day__clause is-on" data-step="0"><button type="button">First, today’s challenge</button></li>
-        <li class="day__clause" data-step="1"><button type="button">Then three small quests</button></li>
-        <li class="day__clause" data-step="2"><button type="button">Next, see what improved</button></li>
-        <li class="day__clause" data-step="3"><button type="button">Last, keep the streak</button></li>
-      </ol>
-      <p class="day__note">Short enough to fit anywhere, and built so tomorrow’s game is easy to start.</p>
-    </div>
-    <div class="day__screen">
-      <div class="frag is-on" data-ui data-step="0">
-        <video class="card-video" data-autoplay muted loop playsinline preload="none" data-poster="site/assets/daily-card.webp?v=4" width="560" height="206" aria-label="Today’s Daily Challenge card in the app, with its goal and your personal target."><source src="site/assets/daily-card.mp4?v=4" type="video/mp4"></video>
-        <p class="frag__title">Coming up this week</p>
-        <ul class="frag__list">
-          <li><span>Classic Sprint</span><span>Under 2:30</span></li>
-          <li><span>Seeing Red</span><span>Red down, black up</span></li>
-          <li><span>Alphabet Soup</span><span>Letters A to Y</span></li>
-          <li><span>Clean Sheet</span><span>No mistakes at all</span></li>
-          <li><span>Metronome</span><span>Rhythm of 50 or more</span></li>
-        </ul>
-        <p class="frag__foot">Everyone gets the same board, so you can compare with friends. Most days it moves or changes its look too. Special days bring a board of their own: a pumpkin on Halloween, a heart on Valentine’s Day, a ball of yarn on Cat Day (17 February and 8 August) and a bone on Dog Day (1 July and 26 August). After a Daily, one card shows today’s top 3, your friends at their places among everyone, and how far the next place up is.</p>
-      </div>
-      <div class="frag" data-ui data-step="1">
-        <p class="frag__title">Today’s quests</p>
-        <ul class="frag__quests">
-          <li class="is-done"><span>Finish a game without a mistake</span><span>1 of 1</span><i style="--p:1"></i></li>
-          <li><span>Play 3 games</span><span>2 of 3</span><i style="--p:.667"></i></li>
-          <li><span>Reach a ×2 combo</span><span>0 of 1</span><i style="--p:0"></i></li>
-        </ul>
-        <p class="frag__foot">Finish all three for bonus XP.</p>
-      </div>
-      <div class="frag" data-ui data-step="2">
-        <p class="frag__title">Insights</p>
-        <p class="frag__big">Your top row got faster.</p>
-        <p class="frag__foot">Numbers there now take you 0.3 seconds less than last week.</p>
-        <svg class="frag__chart" viewBox="0 0 280 120" role="img" aria-label="Your Classic times over seven days, from 1:21 down to 1:09.">
-          <polyline points="10,98 55,84 100,89 145,60 190,50 235,55 270,28" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="270" cy="28" r="6" fill="currentColor"/>
-        </svg>
-        <ul class="frag__axis"><li>1:21</li><li>1:18</li><li>1:19</li><li>1:14</li><li>1:12</li><li>1:13</li><li>1:09</li></ul>
-      </div>
-      <div class="frag" data-ui data-step="3">
-        <p class="frag__title">Streak</p>
-        <p class="frag__big">12 days in a row</p>
-        <ol class="frag__week">
-          <li class="is-done">Mon</li><li class="is-done">Tue</li><li class="is-done">Wed</li><li class="is-freeze">Thu</li><li class="is-done">Fri</li><li class="is-done">Sat</li><li>Sun</li>
-        </ol>
-        <p class="frag__foot">Streak freezes are earned as your streak grows, and save it on a day you miss. An optional reminder makes sure it never breaks by accident.</p>
-      </div>
-    </div>
-  </div>
-  <div class="day__control">
-    <label class="sr-only" for="day-range">Step through a day with 49</label>
-    <div class="day__track" style="--v:0"><input class="day__range" id="day-range" type="range" min="0" max="3" step="1" value="0"></div>
-    <ol class="day__stops">
-      <li class="is-on">Daily</li><li>Quests</li><li>Insights</li><li>Streak</li>
-    </ol>
-  </div>
-</section>
-
-<section class="styles" id="styles" aria-labelledby="styles-title">
-  <div class="styles__field styles__field--normal">
-    <div class="styles__body">
-      <figure class="phone styles__phone"><video class="phone__screen" data-autoplay muted loop playsinline preload="none" data-poster="site/assets/game-normal.webp" width="600" height="1304" aria-label="A Classic game in Normal style: just the clock and the board."><source src="site/assets/game-normal.mp4" type="video/mp4"></video></figure>
-      <div class="styles__text">
-        <p class="lead" data-reveal>A clean time trial.</p>
-        <p data-reveal style="--i:1">Just you, the board and the clock. No points and no effects, nothing to pull your eyes away from the numbers. This is the classic Schulte table, and the purest test of your focus.</p>
-        <p data-reveal style="--i:2">After each game you see your time, pace and misses, your focus lapses, and your Rhythm: how evenly you found each number. Beside the number to find, a number shows how far ahead or behind your best you are, at every find.</p>
-      </div>
-    </div>
-  </div>
-  <div class="styles__field styles__field--comp field-blush">
-    <div class="styles__body">
-      <figure class="phone styles__phone"><video class="phone__screen" data-autoplay muted loop playsinline preload="none" data-poster="site/assets/game.webp" width="600" height="1304" aria-label="A Classic game in Competitive style: score, combo and multiplier above the board."><source src="site/assets/game.mp4" type="video/mp4"></video></figure>
-      <div class="styles__text">
-        <p class="lead" data-reveal>Points, combos, ×3.</p>
-        <p data-reveal style="--i:1">Every number is worth 100 points, plus up to 50 for speed. Find the next one before the combo timer runs out and the multiplier climbs: ×2 at a combo of 5, ×3 at 15.</p>
-        <p data-reveal style="--i:2">A wrong tap halves the combo but never takes points away. Want the effects without the pressure? Relax keeps the sounds and celebrations and hides the clock and the points. Your time still counts for records, ranks and leaderboards.</p>
-      </div>
-    </div>
-  </div>
-  <h2 class="styles__title" id="styles-title"><span>Normal</span> <span>or Competitive</span></h2>
 </section>
 
 <div class="chapter chapter--app">
@@ -621,7 +534,7 @@
   <button class="done__close" type="button" id="done-close" aria-label="Close">Close</button>
 </dialog>
 
-<script type="application/json" id="strings">{"boardLabel": "Schulte table, 4 by 4. Tap the numbers from 1 to 16 in order.", "find": "Find", "foundAll": "Found all", "going": "Keep going. A miss costs you nothing here, but it does in the app.", "doneHint": "Done in <b>{time}</b>. That was 16 numbers. The app has the full boards, up to 49.", "doneLine": "You found all 16 in {time}, with {misses}. In the app, boards go from 3 × 3 to 11 × 11, with a rank for every time.", "missNone": "no misses", "missOne": "1 miss", "missMany": "{n} misses", "s_needs": "Benefits", "s_racing": "Racing", "s_daily": "Daily", "s_styles": "Styles", "s_modes": "Modes", "s_friends": "Multiplayer", "s_steal": "Steal", "s_boards": "Boards", "s_ranks": "Ranks", "s_achievements": "Achievements", "s_mission": "Mission", "s_price": "Price", "s_join": "Play", "s_questions": "Questions"}</script>
-<script src="site/page.js?v=fdcd93bb" defer></script>
+<script type="application/json" id="strings">{"boardLabel": "Schulte table, 4 by 4. Tap the numbers from 1 to 16 in order.", "find": "Find", "foundAll": "Found all", "going": "Keep going. A miss costs you nothing here, but it does in the app.", "doneHint": "Done in <b>{time}</b>. That was 16 numbers. The app has the full boards, up to 49.", "doneLine": "You found all 16 in {time}, with {misses}. In the app, boards go from 3 × 3 to 11 × 11, with a rank for every time.", "missNone": "no misses", "missOne": "1 miss", "missMany": "{n} misses", "s_needs": "Benefits", "s_racing": "Racing", "s_modes": "Modes", "s_friends": "Multiplayer", "s_steal": "Steal", "s_boards": "Boards", "s_ranks": "Ranks", "s_achievements": "Achievements", "s_mission": "Mission", "s_price": "Price", "s_join": "Play", "s_questions": "Questions"}</script>
+<script src="site/page.js?v=94fc8dae" defer></script>
 </body>
 </html>
