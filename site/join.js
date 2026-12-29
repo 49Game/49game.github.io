@@ -10,6 +10,20 @@
     document.getElementById("friend").hidden = false;
     return;
   }
+  // "link-K7M2QX9D" links two phones of one player (1.0.7): it opens Move or link phones in the app with the code.
+  const link = /^link-([A-Za-z0-9 -]{8,12})$/.exec(raw);
+  if (link) {
+    const linkCode = link[1].toUpperCase().replace(/[\s-]/g, "");
+    if (/^[ABCDEFGHJKMNPQRSTUVWXYZ2-9]{8}$/.test(linkCode)) {
+      document.querySelector("h1").textContent = "Link your phones";
+      document.getElementById("link-code").textContent = linkCode.slice(0, 4) + "-" + linkCode.slice(4);
+      document.getElementById("open-link").href = "fortynine://link/" + linkCode;
+      document.getElementById("link").hidden = false;
+    } else {
+      document.getElementById("no-code").hidden = false;
+    }
+    return;
+  }
   // "steal-K7Q2M" is a Steal code (a 1 v 1 through Game Center); a plain code is a room.
   const steal = /^steal-/i.test(raw);
   const code = raw.replace(/^steal-/i, "").toUpperCase().replace(/[\s-]/g, "");
